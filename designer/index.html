@@ -1,614 +1,136 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="theme-color" content="#0b0f17">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="canonical" href="https://anas379110.github.io/designer/">
-<title>Anas Al-Homsi أنس الحمصي UX/UI and Graphic Design Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anas Alhomsi | UX/UI &amp; Graphic Designer</title>
+<meta name="description" content="Anas Alhomsi: UX/UI and graphic designer. User-centered digital products, bilingual Arabic/English RTL interfaces, branding, wireframing, prototyping and usability testing.">
 <style>
-:root{
-  --blue:#2563EB;--violet:#7C3AED;--navy:#0F2B6B;
-  --bg:#FFFFFF;--surf:#F8FAFC;--surf2:#EFF6FF;
-  --text:#0F172A;--muted:#64748B;--border:#E2E8F0;
-  --radius:14px;--sh:0 4px 24px rgba(15,23,42,.09);
-  --font-en:'Inter',sans-serif;--font-ar:'Cairo',sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-en);color:var(--text);background:var(--bg);line-height:1.6;font-size:16px}
-html.ar body{font-family:var(--font-ar);direction:rtl;text-align:right}
-a{text-decoration:none;color:inherit}
-img{max-width:100%}
-
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 5%}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1200px;margin:0 auto}
-.logo{font-size:1.35rem;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-size:.9rem;font-weight:500;color:var(--muted);transition:.2s}
-.nav-links a:hover{color:var(--blue)}
-.nav-right{display:flex;align-items:center;gap:1rem}
-.lang-btn{border:1.5px solid var(--border);background:transparent;padding:.35rem .85rem;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--blue);transition:.2s;font-family:inherit}
-.lang-btn:hover{background:var(--surf2);border-color:var(--blue)}
-
-/* ── HERO ── */
-.hero{min-height:100vh;display:flex;align-items:center;padding:5rem 5% 3rem;background:linear-gradient(160deg,#fff 55%,#EFF6FF 100%);position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-10%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(37,99,235,.08) 0%,transparent 70%);pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-5%;left:0;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.06) 0%,transparent 70%);pointer-events:none}
-.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
-.hero-content{z-index:1}
-.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--surf2);border:1.5px solid rgba(37,99,235,.2);color:var(--blue);padding:.35rem 1rem;border-radius:999px;font-size:.8rem;font-weight:600;margin-bottom:1.5rem}
-.dot{width:7px;height:7px;background:#22C55E;border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.hero-name-wrap{margin-bottom:.75rem}
-.hero-name-en{font-size:3.2rem;font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:var(--text)}
-.hero-name-ar{font-size:2.4rem;font-weight:800;color:var(--muted);font-family:var(--font-ar);margin-top:.2rem;letter-spacing:0}
-html.ar .hero-name-en{font-size:2.4rem;color:var(--muted)}
-html.ar .hero-name-ar{font-size:3.2rem;color:var(--text)}
-.hero-role{font-size:1.25rem;font-weight:600;color:var(--blue);min-height:2rem;margin-bottom:1.25rem}
-.cursor{display:inline-block;width:2px;height:1.1em;background:var(--blue);margin-left:3px;vertical-align:middle;animation:blink .7s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.hero-bio{color:var(--muted);font-size:1rem;max-width:480px;margin-bottom:2rem;line-height:1.75}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
-.btn-primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;padding:.75rem 1.75rem;border-radius:10px;font-weight:600;font-size:.95rem;transition:.25s;box-shadow:0 4px 14px rgba(37,99,235,.3)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.4)}
-.btn-outline{border:2px solid var(--border);color:var(--text);padding:.75rem 1.75rem;border-radius:10px;font-weight:600;font-size:.95rem;transition:.25s}
-.btn-outline:hover{border-color:var(--blue);color:var(--blue);background:var(--surf2)}
-.hero-visual{display:flex;justify-content:center;align-items:center;z-index:1}
-.code-card{background:#0F172A;border-radius:16px;padding:1.5rem;font-family:var(--font-code);font-size:.8rem;color:#E2E8F0;box-shadow:0 20px 60px rgba(15,23,42,.25);min-width:320px;max-width:360px}
-.code-bar{display:flex;gap:.5rem;margin-bottom:1rem}
-.code-dot{width:12px;height:12px;border-radius:50%}
-.cd1{background:#FF5F57}.cd2{background:#FFBD2E}.cd3{background:#28CA41}
-.code-line{margin:.35rem 0}
-.c-kw{color:#C792EA}.c-fn{color:#82AAFF}.c-str{color:#C3E88D}.c-comment{color:#546E7A}.c-num{color:#F78C6C}.c-op{color:#89DDFF}
-
-/* ── STATS ── */
-.stats{background:var(--navy);padding:2.5rem 5%}
-.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
-.stat-num{font-size:2.4rem;font-weight:800;color:#fff;line-height:1}
-.stat-label{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:.35rem}
-
-/* ── SECTIONS ── */
-section{padding:5rem 5%}
-.section-inner{max-width:1200px;margin:0 auto}
-.section-tag{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue);margin-bottom:.5rem}
-.section-title{font-size:2.2rem;font-weight:800;letter-spacing:-.5px;margin-bottom:.75rem}
-.section-sub{color:var(--muted);font-size:1rem;max-width:600px;margin-bottom:3rem}
-
-/* ── ABOUT ── */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.about-text p{color:var(--muted);margin-bottom:1rem;line-height:1.8}
-.about-highlights{display:flex;flex-direction:column;gap:.75rem}
-.highlight{display:flex;align-items:center;gap:.75rem;background:var(--surf2);border:1px solid rgba(37,99,235,.15);border-radius:10px;padding:.85rem 1.25rem;font-size:.9rem;font-weight:500}
-.hl-icon{font-size:1.25rem}
-
-/* ── SKILLS ── */
-.skills-bg{background:var(--surf)}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
-.skill-cat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--sh)}
-.skill-cat-title{font-size:.85rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
-.skill-cat-title::before{content:'';display:block;width:4px;height:16px;background:linear-gradient(var(--blue),var(--violet));border-radius:2px}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem}
-.tag{background:var(--surf2);color:var(--navy);border:1px solid rgba(37,99,235,.15);padding:.3rem .75rem;border-radius:999px;font-size:.78rem;font-weight:500;font-family:var(--font-code)}
-
-/* ── PROJECTS ── */
-.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
-.filter-btn{padding:.45rem 1.1rem;border:1.5px solid var(--border);background:transparent;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;color:var(--muted);font-family:inherit}
-.filter-btn:hover{border-color:var(--blue);color:var(--blue)}
-.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
-.proj-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--sh);transition:.25s;display:flex;flex-direction:column;gap:1rem}
-.proj-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(15,23,42,.12);border-color:rgba(37,99,235,.25)}
-.proj-card.hidden{display:none}
-.proj-header{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
-.proj-cat-badge{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:.25rem .65rem;border-radius:999px;white-space:nowrap;flex-shrink:0}
-.proj-title{font-size:1rem;font-weight:700;line-height:1.3;color:var(--text)}
-.proj-desc{font-size:.875rem;color:var(--muted);line-height:1.65}
-.proj-bullets{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.proj-bullets li{font-size:.82rem;color:var(--muted);display:flex;gap:.5rem;line-height:1.5}
-.proj-bullets li::before{content:'▸';color:var(--blue);flex-shrink:0;margin-top:.05rem}
-html.ar .proj-bullets li::before{content:'◂'}
-.proj-tech{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
-.tech-tag{background:var(--surf);color:var(--navy);border:1px solid var(--border);padding:.2rem .55rem;border-radius:6px;font-size:.7rem;font-family:var(--font-code);font-weight:500}
-
-/* Category colors */
-.cat-gd{background:#EEF2FF;color:#4338CA}
-.cat-ux{background:#ECFEFF;color:#0E7490}
-.cat-web{background:#F0FDF4;color:#15803D}
-
-/* ── CROSSOVER ── */
-.crossover-bg{background:var(--surf)}
-.crossover-note{display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:#C2410C;background:#FFF7ED;border:1px solid rgba(194,65,12,.2);padding:.3rem .75rem;border-radius:999px;width:fit-content}
-
-/* ── CONTACT ── */
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
-.contact-card{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:.2s;font-size:.9rem;font-weight:500}
-.contact-card:hover{border-color:var(--blue);background:var(--surf2);color:var(--blue)}
-.contact-icon{font-size:1.4rem}
-
-/* ── FOOTER ── */
-footer{background:var(--navy);color:rgba(255,255,255,.6);text-align:center;padding:2rem 5%;font-size:.85rem}
-footer span{color:#fff;font-weight:600}
-
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
-  .hero-visual{display:none}
-  .about-grid{grid-template-columns:1fr}
-  .stats-inner{grid-template-columns:repeat(2,1fr)}
-  .hero-name-en,.hero-name-ar{font-size:2.4rem}
-  .nav-links{display:none}
-}
-@media(max-width:600px){
-  .stats-inner{grid-template-columns:1fr 1fr}
-  .section-title{font-size:1.75rem}
-  .hero-name-en,.hero-name-ar{font-size:2rem}
-}
-
-.menu-btn{display:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:.4rem .8rem;border-radius:8px;font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-[hidden]{display:none!important}
-.dot,.code-dot,.cursor{display:none}
-section{scroll-margin-top:90px}
-@media(max-width:900px){.menu-btn{display:block}.nav-links.is-open{display:flex;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:1rem 5%;gap:1rem;flex-wrap:wrap}.nav-links a{display:block;padding:.4rem}.nav-right{gap:.5rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-.projects-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.proj-card{min-width:0;overflow-wrap:anywhere}.proj-header{flex-wrap:wrap}
-.ico{width:1.3em;height:1.3em;vertical-align:-.25em;flex-shrink:0}.num-ico{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:8px;background:var(--blue);color:#fff;font-size:.85rem;font-weight:700}.contact-card{align-items:center}
-
-/* ── MARKETING-ALIGNED DARK THEME ── */
-:root{--bg:#0b0f17;--card:#121826;--surf:#0e1320;--surf2:rgba(94,234,212,.08);--text:#e8ecf4;--muted:#9aa6bd;--border:#232c40;--blue:#5eead4;--violet:#818cf8;--navy:#e8ecf4;--sh:none;--radius:16px}
-body{background:var(--bg);color:var(--text);line-height:1.65}
-nav{background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.nav-inner{height:60px;max-width:1100px}
-.logo{font-size:1.05rem;letter-spacing:.5px;background:none;-webkit-text-fill-color:var(--text);color:var(--text)}
-.nav-links a{font-size:.88rem}
-.lang-btn{color:var(--blue);border-width:1px}
-.menu-btn{background:var(--card);color:var(--text)}
-.hero{min-height:0;padding:7rem 5% 4rem;background:radial-gradient(800px 400px at 80% -10%,rgba(129,140,248,.25),transparent),radial-gradient(600px 300px at 0 0,rgba(94,234,212,.15),transparent),var(--bg)}
-.hero::before,.hero::after{display:none}
-.hero-inner{max-width:1100px}
-.hero-badge{background:transparent;border:1px solid var(--border);color:var(--blue);font-weight:500}
-.hero-name-en{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-1.5px;line-height:1.08}
-.hero-name-ar{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--muted)}
-html:not(.ar) .hero-name-en,html.ar .hero-name-ar{background:linear-gradient(90deg,#5eead4,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-html.ar .hero-name-en{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--muted)}
-html.ar .hero-name-ar{font-size:clamp(2.4rem,6vw,4.2rem)}
-.hero-role{color:var(--text);font-size:1.3rem}
-.cursor{background:var(--blue)}
-.hero-bio{max-width:540px;font-size:1.05rem}
-.btn-primary{background:linear-gradient(90deg,#5eead4,#818cf8);color:#06101a;box-shadow:none;border-radius:10px;padding:.8rem 1.6rem}
-.btn-primary:hover{box-shadow:0 8px 24px rgba(94,234,212,.25)}
-.btn-outline{border:1px solid var(--border);border-radius:10px;padding:.8rem 1.6rem}
-.btn-outline:hover{border-color:var(--blue);color:var(--blue);background:transparent}
-.code-card{background:var(--card);border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.c-comment{color:#6b7893}
-.stats{background:transparent;padding:0 5% 1rem}
-.stats-inner{max-width:1100px;gap:1rem;text-align:left}
-html.ar .stats-inner{text-align:right}
-.stats-inner>div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem}
-.stat-num{color:var(--blue);font-size:2.2rem}
-.stat-label{color:var(--muted);font-size:.88rem}
-section{padding:4.5rem 5%}
-.section-inner{max-width:1100px}
-.section-tag{color:var(--violet);letter-spacing:1.5px}
-.section-title{font-size:2rem}
-.highlight{background:var(--card);border:1px solid var(--border)}
-.skills-bg,.crossover-bg{background:var(--surf)}
-.skill-cat,.proj-card{background:var(--card);border:1px solid var(--border);box-shadow:none}
-.skill-cat-title{color:var(--violet)}
-.tag,.tech-tag{background:transparent;color:var(--muted);border:1px solid var(--border)}
-.tag{border-radius:8px}
-.filter-btn{border:1px solid var(--border)}
-.filter-btn:hover{border-color:var(--blue);color:var(--blue)}
-.filter-btn.active{background:var(--blue);color:#06101a;border-color:var(--blue)}
-.proj-card:hover{box-shadow:0 16px 40px rgba(0,0,0,.4);border-color:rgba(94,234,212,.35)}
-.proj-title{color:var(--text)}
-.cat-gd{background:rgba(129,140,248,.14);color:#a5b0ff}
-.cat-ux{background:rgba(94,234,212,.12);color:#5eead4}
-.cat-web{background:rgba(74,222,128,.12);color:#86efac}
-.crossover-note{color:#fdba74;background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.3)}
-.contact-card{background:var(--card);border:1px solid var(--border)}
-.contact-card:hover{border-color:var(--blue);background:var(--card);color:var(--blue)}
-.num-ico{background:linear-gradient(135deg,#5eead4,#818cf8);color:#06101a}
-footer{background:transparent;border-top:1px solid var(--border);color:var(--muted)}
-footer span{color:var(--text)}
-:focus-visible{outline-color:var(--blue)}
-@media(max-width:900px){.nav-links.is-open{background:var(--bg)}.hero{padding:5.5rem 5% 3rem}}
-@media(max-width:600px){.stats-inner{gap:.75rem}.stats-inner>div{padding:1rem}.stat-num{font-size:1.8rem}}
-footer span{unicode-bidi:isolate}
+:root{--bg:#0b0f17;--card:#121826;--line:#232c40;--tx:#e8ecf4;--mut:#9aa6bd;--ac:#5eead4;--ac2:#818cf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav b{letter-spacing:.5px}nav div a{margin-left:22px;color:var(--mut);font-size:14px}nav div a:hover{color:var(--ac)}
+.hero{padding:96px 0 64px;background:radial-gradient(800px 400px at 80% -10%,rgba(129,140,248,.25),transparent),radial-gradient(600px 300px at 0 0,rgba(94,234,212,.15),transparent)}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--ac);padding:6px 14px;border-radius:99px;font-size:13px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.08;margin:20px 0;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;color:var(--mut);font-size:19px}
+.btns{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:10px;font-weight:600}
+.p{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#06101a}.s{border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.stat b{font-size:34px;display:block;color:var(--ac)}.stat small{color:var(--mut)}
+section{padding:72px 0}
+h2{font-size:32px;margin:0 0 8px;letter-spacing:-.5px}.sub{color:var(--mut);margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{margin:6px 0 4px;font-size:21px}.kick{color:var(--ac2);font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+.card p{color:var(--mut);margin:8px 0}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.res span{background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.3);color:var(--ac);padding:5px 11px;border-radius:8px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips i{font-style:normal;border:1px solid var(--line);color:var(--mut);padding:4px 10px;border-radius:8px;font-size:13px}
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.job{padding:0 0 28px 26px;position:relative}
+.job:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.job h3{margin:0;font-size:18px}.job em{color:var(--mut);font-style:normal;font-size:14px}.job p{margin:6px 0 0;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul.l{padding-left:18px;color:var(--mut)}ul.l li{margin:6px 0}
+.cta{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:56px 24px}
+footer{padding:36px 0;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}nav div a:nth-child(n+3){display:none}nav b{font-size:14px}.hero{padding-top:56px}}
 </style>
 </head>
 <body>
+<nav><div class="wrap"><b>ANAS ALHOMSI</b><div><a href="#work">Case studies</a><a href="#impact">Impact</a><a href="#path">Experience</a><a href="#ai">AI &amp; automation</a><a href="#contact">Contact</a></div></div></nav>
 
-<!-- NAV -->
-<nav>
- <div class="nav-inner">
- <div class="logo">AH</div>
- <ul class="nav-links" id="section-nav">
- <li><a href="#about" class="t" data-en="About" data-ar="عني">About</a></li>
- <li><a href="#skills" class="t" data-en="Skills" data-ar="المهارات">Skills</a></li>
- <li><a href="#projects" class="t" data-en="Projects" data-ar="المشاريع">Projects</a></li>
- <li><a href="#crossover" class="t" data-en="Crossover" data-ar="مشاريع مشتركة">Crossover</a></li>
- <li><a href="#ai-workflow" class="t" data-en="AI Workflow" data-ar="سير عمل AI">AI Workflow</a></li>
- <li><a href="#contact" class="t" data-en="Contact" data-ar="التواصل">Contact</a></li>
- </ul>
- <div class="nav-right"><button class="menu-btn" id="menu-btn" type="button" aria-controls="section-nav" aria-expanded="false">Menu</button>
- <button class="lang-btn" onclick="toggleLang()" id="lang-btn">عربي</button>
- </div>
- </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
- <div class="hero-inner">
- <div class="hero-content">
- <div class="hero-badge">
- <span class="dot"></span>
- <span class="t" data-en="Available for Opportunities" data-ar="متاح للفرص الوظيفية">Available for Opportunities</span>
- </div>
- <div class="hero-name-wrap">
- <div class="hero-name-en">Anas Al-Homsi</div>
- <div class="hero-name-ar">أنس الحمصي</div>
- </div>
- <div class="hero-role"><span id="typewriter"></span><span class="cursor"></span></div>
- <p class="hero-bio t"
-        data-en="Creative UX/UI & graphic designer with 5+ years across digital and print design Skilled in wireframing prototyping and user testing with hands-on experience designing bilingual Arabic/English and RTL interfaces that people actually enjoy using"
-        data-ar="مصمم UX/UI وجرافيك مبدع بخبرة أكثر من 5 سنوات في التصميم الرقمي والمطبوع متمكن من الـ Wireframing والنماذج الأولية واختبار المستخدم بخبرة عملية في تصميم واجهات ثنائية اللغة عربي/إنجليزي وRTL يستمتع الناس فعلاً باستخدامها">
- Creative UX/UI & graphic designer with 5+ years across digital and print design Skilled in wireframing prototyping and user testing with hands-on experience designing bilingual Arabic/English and RTL interfaces that people actually enjoy using
- </p>
- <div class="hero-btns">
- <a href="#projects" class="btn-primary t" data-en="View Projects" data-ar="استعرض المشاريع">View Projects</a>
- <a href="https://linkedin.com/in/anas-alhomsi-8562293b0" target="_blank" class="btn-outline t" data-en="LinkedIn Profile" data-ar="حساب LinkedIn">LinkedIn Profile</a>
- </div>
- </div>
- <div class="hero-visual">
- <div class="code-card" dir="ltr" style="direction:ltr;text-align:left">
-        <div class="code-bar"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
-        <div class="code-line"><span class="c-comment">// Anas Al-Homsi</span></div>
-        <div class="code-line"><span class="c-kw">const</span> <span class="c-fn">designer</span> <span class="c-op">=</span> {</div>
-        <div class="code-line">&nbsp;&nbsp;name: <span class="c-str">"Anas Al-Homsi"</span>,</div>
-        <div class="code-line">&nbsp;&nbsp;role: <span class="c-str">"UX/UI Designer"</span>,</div>
-        <div class="code-line">&nbsp;&nbsp;exp: <span class="c-num">5</span> <span class="c-op">+</span> <span class="c-str">" years"</span>,</div>
-        <div class="code-line">&nbsp;&nbsp;caseStudies: <span class="c-num">8</span>,</div>
-        <div class="code-line">&nbsp;&nbsp;toolkit: [</div>
-        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Figma"</span>, <span class="c-str">"Adobe XD"</span>,</div>
-        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Illustrator"</span>, <span class="c-str">"Photoshop"</span></div>
-        <div class="code-line">&nbsp;&nbsp;],</div>
-        <div class="code-line">&nbsp;&nbsp;rtlReady: <span class="c-kw">true</span></div>
-        <div class="code-line">}</div>
-      </div>
- </div>
- </div>
-</section>
-
-<!-- STATS -->
+<header class="hero"><div class="wrap">
+<span class="tag">UX/UI Designer · Graphic Designer · Arabic RTL · Bilingual</span>
+<h1>I design interfaces people understand <span>at first sight.</span></h1>
+<p class="lead">Five years of digital and print design: user-centered products, wireframing, prototyping and user testing, with hands-on experience designing bilingual Arabic/English and RTL interfaces.</p>
+<div class="btns"><a class="btn p" href="#work">See the work</a><a class="btn s" href="#contact">Get in touch</a></div>
 <div class="stats">
- <div class="stats-inner">
- <div><div class="stat-num">5+</div><div class="stat-label t" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div></div>
- <div><div class="stat-num">8</div><div class="stat-label t" data-en="Projects & Case Studies" data-ar="مشروع ودراسة حالة">Projects & Case Studies</div></div>
- <div><div class="stat-num">3</div><div class="stat-label t" data-en="Specializations" data-ar="تخصصات">Specializations</div></div>
- <div><div class="stat-num">2</div><div class="stat-label t" data-en="Interface Languages" data-ar="لغتان للواجهات">Interface Languages</div></div>
- </div>
-</div>
+<div class="stat"><b>5+</b><small>years in UX/UI and graphic design</small></div>
+<div class="stat"><b>+50%</b><small>user satisfaction from research-driven prototypes</small></div>
+<div class="stat"><b>8</b><small>projects and case studies</small></div>
+<div class="stat"><b>2</b><small>interface languages: Arabic RTL and English LTR</small></div>
+</div></div></header>
 
-<!-- ABOUT -->
-<section id="about">
- <div class="section-inner">
- <div class="section-tag t" data-en="WHO I AM" data-ar="من أنا">WHO I AM</div>
- <h2 class="section-title t" data-en="About Me" data-ar="نبذة عني">About Me</h2>
- <div class="about-grid">
- <div class="about-text">
- <p class="t"
-          data-en="I'm Anas Al-Homsi a UX/UI & graphic designer with 5+ years designing user-centered digital products and cohesive visual brands across the UAE and the USA"
-          data-ar="أنا أنس الحمصي مصمم UX/UI وجرافيك بخبرة أكثر من 5 سنوات في تصميم منتجات رقمية تتمحور حول المستخدم وعلامات تجارية بصرية متماسكة عبر الإمارات والولايات المتحدة">
- I'm Anas Al-Homsi a UX/UI & graphic designer with 5+ years designing user-centered digital products and cohesive visual brands across the UAE and the USA
- </p>
- <p class="t"
-          data-en="My work spans wireframing and prototyping in Figma & Adobe XD usability testing and full brand identity systems with particular depth in bilingual Arabic/English and RTL interface design that most designers never have to solve"
-          data-ar="تتنوع أعمالي بين الـ Wireframing والنماذج الأولية في Figma وAdobe XD واختبار قابلية الاستخدام وأنظمة هوية بصرية كاملة مع تعمق خاص في تصميم واجهات ثنائية اللغة عربي/إنجليزي وRTL لا يضطر معظم المصممين لحلها">
- My work spans wireframing and prototyping in Figma & Adobe XD usability testing and full brand identity systems with particular depth in bilingual Arabic/English and RTL interface design that most designers never have to solve
- </p>
- <p class="t"
-          data-en="I hold two bachelor's degrees Business Administration and IT & Software Engineering meaning I design interfaces for the very software products I also build and ship end to end"
-          data-ar="أحمل درجتي بكالوريوس إدارة الأعمال وهندسة تقنية المعلومات والبرمجيات ما يعني أنني أصمم الواجهات لنفس المنتجات البرمجية التي أبنيها وأطلقها بالكامل">
- I hold two bachelor's degrees Business Administration and IT & Software Engineering meaning I design interfaces for the very software products I also build and ship end to end
- </p>
- </div>
- <div class="about-highlights">
- <div class="highlight"><span class="hl-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><span class="t" data-en="University of the People BSc Business Administration" data-ar="جامعة الشعب إدارة الأعمال">University of the People BSc Business Administration</span></div>
- <div class="highlight"><span class="hl-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><span class="t" data-en="SVU BSc IT Engineering & Software Engineering" data-ar="جامعة سوريا الافتراضية هندسة تقنية المعلومات">SVU BSc IT Engineering & Software Engineering</span></div>
- <div class="highlight"><span class="hl-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="t" data-en="Trilingual Arabic Native English Professional Turkish Conversational" data-ar="ثلاثي اللغة العربية لغة أم الإنجليزية احترافية التركية محادثة">Trilingual Arabic Native English Professional Turkish Conversational</span></div>
- </div>
- </div>
- </div>
-</section>
+<section id="work"><div class="wrap">
+<h2>Selected case studies</h2><p class="sub">Interface and experience design from real products.</p>
+<div class="grid">
+<div class="card"><span class="kick">Government · WinForms</span><h3>DVLD staff workflow interface design</h3>
+<p>Clear, task-focused interfaces for licensing-department staff, reducing the steps needed to complete each of the 7 driver-licensing service workflows.</p>
+<div class="res"><span>7 service workflows</span></div></div>
 
-<!-- SKILLS -->
-<section id="skills" class="skills-bg">
- <div class="section-inner">
- <div class="section-tag t" data-en="WHAT I USE" data-ar="ما أستخدمه">WHAT I USE</div>
- <h2 class="section-title t" data-en="Design Skills" data-ar="مهارات التصميم">Design Skills</h2>
- <p class="section-sub t" data-en="A toolkit spanning visual design UX process and bilingual interface craft" data-ar="مجموعة أدوات تغطي التصميم البصري وعملية UX وصناعة الواجهات ثنائية اللغة">A toolkit spanning visual design UX process and bilingual interface craft</p>
- <div class="skills-grid">
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="Design Tools" data-ar="أدوات التصميم">Design Tools</div>
- <div class="tags"><span class="tag">Figma</span><span class="tag">Adobe XD</span><span class="tag">Adobe Photoshop</span><span class="tag">Adobe Illustrator</span><span class="tag">Sketch</span><span class="tag">CorelDRAW</span></div>
- </div>
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="UX Process" data-ar="عملية UX">UX Process</div>
- <div class="tags"><span class="tag">User-Centered Design</span><span class="tag">Wireframing & Prototyping</span><span class="tag">Usability Testing</span><span class="tag">User Journey Mapping</span><span class="tag">Design Systems & Guidelines</span></div>
- </div>
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="Visual & Brand Design" data-ar="التصميم البصري والعلامة التجارية">Visual & Brand Design</div>
- <div class="tags"><span class="tag">Branding & Logo Design</span><span class="tag">Typography</span><span class="tag">Visual Design & Branding</span><span class="tag">Print & Digital Assets</span></div>
- </div>
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="Interface Engineering" data-ar="هندسة الواجهات">Interface Engineering</div>
- <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript Basics</span><span class="tag">Design Handoff Figma to Dev</span><span class="tag">Accessibility WCAG 2.1</span></div>
- </div>
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="Bilingual & RTL" data-ar="ثنائي اللغة وRTL">Bilingual & RTL</div>
- <div class="tags"><span class="tag">RTL/LTR Interface Design</span><span class="tag">Arabic/English Localization</span><span class="tag">A/B Testing</span></div>
- </div>
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="Platforms" data-ar="المنصات">Platforms</div>
- <div class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">Shopify</span></div>
- </div>
- </div>
- </div>
-</section>
+<div class="card"><span class="kick">E-commerce · Mobile-first RTL</span><h3>Cosmetic Lady Arabic RTL shopping experience</h3>
+<p>Mobile-first, Arabic RTL user experience for a cosmetics e-commerce PWA, focused on building first-time purchase trust for a cautious digital-payment audience.</p>
+<div class="chips"><i>RTL design</i><i>Trust building</i><i>PWA</i></div></div>
 
-<!-- PROJECTS -->
-<section id="projects">
- <div class="section-inner">
- <div class="section-tag t" data-en="WHAT I DESIGNED" data-ar="ما صممته">WHAT I DESIGNED</div>
- <h2 class="section-title t" data-en="Projects" data-ar="المشاريع">Projects</h2>
- <p class="section-sub t" data-en="3 case studies across graphic design UX/UI app design and web design" data-ar="3 دراسات حالة عبر التصميم الجرافيكي تصميم تطبيقات UX/UI وتصميم الويب">3 case studies across graphic design UX/UI app design and web design</p>
- <div class="filter-bar" id="filter-bar">
- <button class="filter-btn active t" data-en="All 3" data-ar="الكل 3" data-cat="all" onclick="filterProjects('all',this)">All 3</button>
- <button class="filter-btn t" data-en="Graphic Design" data-ar="التصميم الجرافيكي" data-cat="gd" onclick="filterProjects('gd',this)">Graphic Design</button>
- <button class="filter-btn t" data-en="UX/UI Design" data-ar="تصميم UX/UI" data-cat="ux" onclick="filterProjects('ux',this)">UX/UI Design</button>
- <button class="filter-btn t" data-en="Web Design" data-ar="تصميم الويب" data-cat="web" onclick="filterProjects('web',this)">Web Design</button>
- </div>
- <div class="projects-grid" id="projects-grid"></div>
- </div>
-</section>
+<div class="card"><span class="kick">Healthcare · Dashboards</span><h3>Hospital platform multi-role dashboards</h3>
+<p>Role-specific dashboard experiences for 8 hospital user types, prioritizing clarity and speed for reception, clinical and billing staff working across a shared patient record.</p>
+<div class="res"><span>8 user roles</span></div></div>
 
-<!-- CROSSOVER -->
-<section id="crossover" class="crossover-bg">
- <div class="section-inner">
- <div class="section-tag t" data-en="DESIGN × ENGINEERING" data-ar="التصميم × الهندسة">DESIGN × ENGINEERING</div>
- <h2 class="section-title t" data-en="Cross-Discipline Projects" data-ar="مشاريع مشتركة بين التخصصات">Cross-Discipline Projects</h2>
- <p class="section-sub t" data-en="Software projects I also develop with the interface designed by me" data-ar="مشاريع برمجية أطورها أيضا وأصمم واجهتها بنفسي">Software projects I also develop with the interface designed by me</p>
- <div class="projects-grid">
+<div class="card"><span class="kick">Design system · Bilingual</span><h3>School platform bilingual design system</h3>
+<p>Bilingual Arabic/English RTL/LTR interface system and white-label branding framework for a multi-tenant school platform serving admins, teachers, parents and students.</p>
+<div class="chips"><i>Design system</i><i>White-label</i><i>RTL/LTR</i></div></div>
 
- <div class="proj-card">
- <div class="proj-title t" data-en="DVLD Staff Workflow Interface Design" data-ar="DVLD تصميم واجهة سير عمل الموظفين">DVLD Staff Workflow Interface Design</div>
- <p class="proj-desc t" data-en="Designed clear task-focused WinForms interfaces for licensing-department staff" data-ar="تصميم واجهات WinForms واضحة وموجهة للمهام لموظفي دائرة الترخيص">Designed clear task-focused WinForms interfaces for licensing-department staff</p>
- <ul class="proj-bullets">
- <li class="t" data-en="Mapped the 7 driver licensing services into clear step by step screens" data-ar="تحويل خدمات ترخيص القيادة السبع إلى شاشات واضحة خطوة بخطوة">Mapped the 7 driver licensing services into clear step by step screens</li>
- <li class="t" data-en="Designed task-focused screens tailored to staff daily use not just feature coverage" data-ar="تصميم شاشات موجهة للمهام تناسب الاستخدام اليومي للموظفين وليس فقط تغطية الميزات">Designed task-focused screens tailored to staff daily use not just feature coverage</li>
- </ul>
- <div class="proj-tech"><span class="tech-tag">WinForms UI</span><span class="tech-tag">Task-Focused Design</span></div>
- </div>
+<div class="card"><span class="kick">Marketplace · Buyer &amp; vendor</span><h3>Clothing marketplace experience design</h3>
+<p>Buyer browsing/checkout and vendor dashboard experiences for a multi-vendor marketplace PWA, including trust-building UI for the escrow payment flow.</p>
+<div class="chips"><i>Checkout UX</i><i>Vendor dashboard</i><i>Escrow UI</i></div></div>
 
- <div class="proj-card">
- <div class="proj-title t" data-en="Cosmetic Lady Mobile-First RTL E-Commerce UX" data-ar="Cosmetic Lady تجربة تسوق RTL على الموبايل">Cosmetic Lady Mobile-First RTL E-Commerce UX</div>
- <p class="proj-desc t" data-en="Designed a mobile-first Arabic RTL user experience for a cosmetics e-commerce PWA" data-ar="تصميم تجربة مستخدم عربية RTL بأولوية الموبايل لمنصة تجميل إلكترونية PWA">Designed a mobile-first Arabic RTL user experience for a cosmetics e-commerce PWA</p>
- <ul class="proj-bullets">
- <li class="t" data-en="Focused on building first-time purchase trust for a cautious digital-payment audience" data-ar="التركيز على بناء ثقة الشراء الأول لجمهور حذر تجاه الدفع الرقمي">Focused on building first-time purchase trust for a cautious digital-payment audience</li>
- <li class="t" data-en="Designed a full Arabic RTL mobile-first shopping flow" data-ar="تصميم مسار تسوق عربي RTL بأولوية الموبايل بالكامل">Designed a full Arabic RTL mobile-first shopping flow</li>
- </ul>
- <div class="proj-tech"><span class="tech-tag">Mobile-First UX</span><span class="tech-tag">RTL Interface Design</span></div>
- </div>
+<div class="card"><span class="kick">Branding</span><h3>Startup brand identity</h3>
+<p>Complete brand identity for a startup: logo, typography, color palette and business cards, documented in a brand guidelines book.</p>
+<div class="res"><span>Full brand guidelines</span></div></div>
+</div></div></section>
 
- <div class="proj-card">
- <div class="proj-title t" data-en="HMS Multi-Role Dashboard Design" data-ar="HMS تصميم لوحات تحكم متعددة الأدوار">HMS Multi-Role Dashboard Design</div>
- <p class="proj-desc t" data-en="Designed role-specific dashboard experiences for 8 hospital user types" data-ar="تصميم لوحات تحكم مخصصة لكل دور من 8 أدوار مستخدمين في المشفى">Designed role-specific dashboard experiences for 8 hospital user types</p>
- <ul class="proj-bullets">
- <li class="t" data-en="Prioritized clarity & speed for reception clinical & billing staff sharing one patient record" data-ar="إعطاء الأولوية للوضوح والسرعة لموظفي الاستقبال والفرق الطبية والفوترة الذين يتشاركون سجل مريض واحد">Prioritized clarity & speed for reception clinical & billing staff sharing one patient record</li>
- <li class="t" data-en="Designed distinct role-specific views from a single shared data model" data-ar="تصميم واجهات مختلفة خاصة بكل دور من نموذج بيانات مشترك واحد">Designed distinct role-specific views from a single shared data model</li>
- </ul>
- <div class="proj-tech"><span class="tech-tag">Dashboard Design</span><span class="tech-tag">Role-Based UX</span></div>
- </div>
+<section id="impact" style="background:#0e1320"><div class="wrap">
+<h2>Design impact</h2><p class="sub">Beyond screens: research, testing and delivery that hold up in production.</p>
+<div class="grid">
+<div class="card"><span class="kick">Measured results</span><h3>User satisfaction gains</h3><p>User research and high-fidelity prototypes that measurably improved satisfaction across three products.</p>
+<div class="res"><span>+50% Iskandaron</span><span>+40% Int'l Technology Co.</span><span>+30% Dev &amp; Technology Co.</span></div></div>
+<div class="card"><span class="kick">Mobile</span><h3>Mobile app prototype</h3><p>Figma/Adobe XD prototype built on user research and usability testing, with wireframes improved round by round from feedback and presented as a full design-process case study.</p></div>
+<div class="card"><span class="kick">Web commerce</span><h3>E-commerce website build</h3><p>WordPress (WooCommerce) / Shopify store with product categories, a payment gateway and a user-friendly UI, optimized for speed and SEO.</p></div>
+<div class="card"><span class="kick">Brand &amp; marketing design</span><h3>Marketing materials and branding</h3><p>Marketing materials and branding elements designed across four companies (DDD, SAG, Capacity Building, Development &amp; Technology), strengthening each brand identity.</p></div>
+<div class="card"><span class="kick">Accessibility</span><h3>WCAG 2.1 and inclusive design</h3><p>Accessibility checks built into the design process so interfaces work for every user, in both Arabic and English.</p></div>
+<div class="card"><span class="kick">Handoff</span><h3>Design-to-development handoff</h3><p>Figma-to-dev handoff with design systems and guidelines, plus working knowledge of HTML, CSS and JavaScript basics to keep designs buildable.</p></div>
+</div></div></section>
 
- <div class="proj-card">
- <div class="proj-title t" data-en="School Management System Bilingual Design System" data-ar="نظام إدارة المدارس نظام تصميم ثنائي اللغة">School Management System Bilingual Design System</div>
- <p class="proj-desc t" data-en="Designed a bilingual Arabic/English RTL/LTR interface system and white-label branding framework" data-ar="تصميم نظام واجهات ثنائي اللغة عربي/إنجليزي RTL/LTR وإطار علامة تجارية White-Label">Designed a bilingual Arabic/English RTL/LTR interface system and white-label branding framework</p>
- <ul class="proj-bullets">
- <li class="t" data-en="Built a reusable RTL/LTR design system for a multi-tenant school platform" data-ar="بناء نظام تصميم RTL/LTR قابل لإعادة الاستخدام لمنصة مدرسية متعددة المستأجرين">Built a reusable RTL/LTR design system for a multi-tenant school platform</li>
- <li class="t" data-en="Designed for four distinct audiences admins teachers parents & students" data-ar="التصميم لأربع فئات مختلفة الإداريون والمعلمون وأولياء الأمور والطلاب">Designed for four distinct audiences admins teachers parents & students</li>
- </ul>
- <div class="proj-tech"><span class="tech-tag">Design System</span><span class="tech-tag">RTL/LTR</span></div>
- </div>
+<section id="path"><div class="wrap two">
+<div><h2>Experience</h2><p class="sub">UX/UI and graphic design across the UAE and the USA.</p>
+<div class="tl">
+<div class="job"><h3>UX/UI Designer · DDD Company</h3><em>Jan 2026 – Jun 2027</em><p>Designs marketing materials and branding elements, enhancing brand identity.</p></div>
+<div class="job"><h3>UX/UI Designer · SAG Company, UAE</h3><em>Jan 2024 – Sep 2025</em><p>Designed marketing materials and branding elements, enhancing brand identity.</p></div>
+<div class="job"><h3>UX/UI Designer · Capacity Building Company, UAE</h3><em>Jan 2023 – Jan 2024</em><p>Designed marketing materials and branding elements, enhancing brand identity.</p></div>
+<div class="job"><h3>UX/UI Designer · International Technology Company, USA</h3><em>Jan 2022 – Jan 2023</em><p>Conducted user research and designed high-fidelity prototypes that improved user satisfaction by 40%.</p></div>
+<div class="job"><h3>UX/UI Designer · Development &amp; Technology Company</h3><em>Jan 2021 – Jan 2022</em><p>Conducted user research and designed high-fidelity prototypes that improved user satisfaction by 30%.</p></div>
+<div class="job"><h3>UX/UI Designer · Development &amp; Technology Company</h3><em>Jan 2020 – Jan 2021</em><p>Designed marketing materials and branding elements, enhancing brand identity.</p></div>
+<div class="job"><h3>UX/UI Designer · Iskandaron Company</h3><em>Jan 2019 – Jan 2020</em><p>Conducted user research and designed high-fidelity prototypes that improved user satisfaction by 50%.</p></div>
+</div></div>
+<div><h2>Skills</h2><p class="sub">What I bring to a design team.</p>
+<div class="card"><span class="kick">Design tools</span><div class="chips"><i>Figma</i><i>Adobe XD</i><i>Adobe Photoshop</i><i>Adobe Illustrator</i><i>Sketch</i><i>CorelDRAW</i></div></div><br>
+<div class="card"><span class="kick">UX process</span><div class="chips"><i>User-centered design</i><i>Wireframing &amp; prototyping</i><i>Usability testing</i><i>User journey mapping</i><i>Design systems</i><i>A/B testing</i></div></div><br>
+<div class="card"><span class="kick">Specialties &amp; platforms</span><div class="chips"><i>Branding &amp; logo design</i><i>Typography</i><i>RTL/LTR interfaces</i><i>Arabic/English localization</i><i>WCAG 2.1</i><i>WordPress</i><i>WooCommerce</i><i>Shopify</i><i>HTML/CSS/JS basics</i></div></div><br>
+<div class="card"><span class="kick">Education &amp; certificates</span><ul class="l"><li>B.A. Business Administration, University of the People</li><li>B.Sc. IT Engineering, SVU</li><li>UI/UX Design, Coursera &amp; Codecademy</li><li>Human-Centered Design, Coursera &amp; Udemy</li><li>Adobe Photoshop, freeCodeCamp &amp; Coursera</li><li>Logo Design &amp; Branding, Codecademy</li><li>Typography &amp; Layout Design, LinkedIn Learning</li><li>Wireframing &amp; Prototyping, Udemy</li></ul><p style="color:var(--mut);margin:8px 0 0">Languages: Arabic (native), English (professional), Turkish (conversational)</p></div>
+</div></div></section>
 
- <div class="proj-card">
- <div class="proj-title t" data-en="Clothing Marketplace Buyer & Vendor Experience Design" data-ar="سوق الملابس تصميم تجربة المشتري والبائع">Clothing Marketplace Buyer & Vendor Experience Design</div>
- <p class="proj-desc t" data-en="Designed the buyer browsing/checkout and vendor dashboard experiences for a multi-vendor marketplace PWA" data-ar="تصميم تجربة تصفح وشراء المشتري ولوحة تحكم البائع لسوق إلكتروني متعدد البائعين PWA">Designed the buyer browsing/checkout and vendor dashboard experiences for a multi-vendor marketplace PWA</p>
- <ul class="proj-bullets">
- <li class="t" data-en="Included trust-building UI for the escrow-protected payment flow" data-ar="تضمين واجهة تبني الثقة لمسار الدفع المحمي بـ Escrow">Included trust-building UI for the escrow-protected payment flow</li>
- <li class="t" data-en="Designed a distinct vendor dashboard alongside the buyer-facing storefront" data-ar="تصميم لوحة تحكم مستقلة للبائع إلى جانب واجهة المتجر الموجهة للمشتري">Designed a distinct vendor dashboard alongside the buyer-facing storefront</li>
- </ul>
- <div class="proj-tech"><span class="tech-tag">Marketplace UX</span><span class="tech-tag">Trust-Building UI</span></div>
- </div>
+<section id="ai" style="background:#0e1320"><div class="wrap">
+<h2>AI-driven design &amp; workflow automation</h2><p class="sub">Repeatable design workflows so every project stays consistent and production-ready.</p>
+<div class="grid">
+<div class="card"><h3>AI-augmented design workflows</h3><p>End-to-end workflows (Research → Wireframe → Prototype → Usability Testing → Design System → Handoff) run by a multi-agent design team in Claude Code and OpenAI Codex: UX researcher, UI/visual design and developer-handoff agents, each scoped with a strict role template and quality gates.</p></div>
+<div class="card"><h3>Figma &amp; tool integrations</h3><p>Project-level AI tooling from scratch: CLAUDE.md/AGENTS.md instruction files, reusable Skill and component-reference libraries including Arabic RTL tooling, and MCP server integrations connecting AI agents to Figma and design-to-dev handoff tools.</p></div>
+<div class="card"><h3>n8n, Make and Zapier</h3><p>Figma change notifications, design-review requests, developer hand-off messages and usability-feedback collection into a shared sheet or Notion, with triggers, retries, error alerts and human approval before any sensitive action.</p></div>
+</div></div></section>
 
- </div>
- </div>
-</section>
-
-<!-- AI WORKFLOW -->
-<section id="ai-workflow" class="skills-bg">
- <div class="section-inner">
- <div class="section-tag t" data-en="AI-POWERED WORKFLOW" data-ar="سير عمل مدعوم بالذكاء الاصطناعي">AI-POWERED WORKFLOW</div>
- <h2 class="section-title t" data-en="Building AI Agents Into My Design Workflow" data-ar="دمج وكلاء الذكاء الاصطناعي في سير عملي التصميمي">Building AI Agents Into My Design Workflow</h2>
- <p class="section-sub t" data-en="I configure AI agents that audit designs against the design system and accessibility standards and generate developer-ready handoff docs while every creative decision stays mine" data-ar="أُعدّ وكلاء ذكاء اصطناعي تراجع التصميم مقابل نظام التصميم ومعايير إمكانية الوصول وتُصدر وثائق تسليم جاهزة للمطورين بينما يبقى كل قرار إبداعي بيدي">I configure AI agents that audit designs against the design system and accessibility standards and generate developer-ready handoff docs while every creative decision stays mine</p>
-
- <div class="skills-grid">
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="Agent Setup" data-ar="إعداد الوكيل">Agent Setup</div>
- <div class="tags">
- <span class="tag">Design QA Agent</span>
- <span class="tag">WCAG 2.1 Contrast Checker</span>
- <span class="tag">Dev Handoff Generator</span>
- </div>
- </div>
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="Tools Skills &amp MCP" data-ar="الأدوات وSkills وMCP">Tools Skills &amp MCP</div>
- <div class="tags">
- <span class="tag">design-system.md</span>
- <span class="tag">accessibility-checklist.md</span>
- <span class="tag">handoff-template.md</span>
- <span class="tag">Figma MCP</span>
- <span class="tag">Jira / GitHub MCP</span>
- </div>
- </div>
- <div class="skill-cat">
- <div class="skill-cat-title t" data-en="How I Discover What a Client Wants" data-ar="كيف أكتشف ما يريده العميل">How I Discover What a Client Wants</div>
- <ul class="proj-bullets">
- <li class="t" data-en="Is there an existing design system or do we build one" data-ar="هل يوجد نظام تصميم معتمد أم يجب بناؤه من الصفر">Is there an existing design system or do we build one</li>
- <li class="t" data-en="Any accessibility requirements or target compliance level" data-ar="هل هناك متطلبات إمكانية وصول محددة">Any accessibility requirements or target compliance level</li>
- <li class="t" data-en="Bilingual / RTL-LTR interface or single language" data-ar="واجهة ثنائية اللغة RTL/LTR أم بلغة واحدة">Bilingual / RTL-LTR interface or single language</li>
- </ul>
- </div>
- </div>
-
- <div class="about-highlights" style="margin-top:2rem">
- <div class="highlight"><span class="hl-icon"><span class="num-ico">1</span></span><span class="t" data-en="Receive Figma file for review" data-ar="استلام ملف Figma للمراجعة">Receive Figma file for review</span></div>
- <div class="highlight"><span class="hl-icon"><span class="num-ico">2</span></span><span class="t" data-en="Agent audits components &amp checks contrast" data-ar="الوكيل يراجع المكونات ويفحص التباين">Agent audits components &amp checks contrast</span></div>
- <div class="highlight"><span class="hl-icon"><span class="num-ico">3</span></span><span class="t" data-en="Designer reviews flagged issues" data-ar="المصمم يراجع الملاحظات المرصودة">Designer reviews flagged issues</span></div>
- <div class="highlight"><span class="hl-icon"><span class="num-ico">4</span></span><span class="t" data-en="Approved fixes applied in Figma" data-ar="تطبيق التعديلات المعتمدة في Figma">Approved fixes applied in Figma</span></div>
- <div class="highlight"><span class="hl-icon"><span class="num-ico">5</span></span><span class="t" data-en="Handoff doc issued to developers" data-ar="إصدار وثيقة التسليم للمطورين">Handoff doc issued to developers</span></div>
- </div>
-
- <p style="margin-top:2rem;color:var(--muted);font-style:italic;font-size:.9rem" class="t"
-      data-en="Same methodology agent setup → tools &amp MCP → client discovery → fast workflow adapts to any design tool product or design system"
-      data-ar="المنهجية نفسها إعداد الوكيل ← الأدوات وMCP ← اكتشاف متطلبات العميل ← سير عمل سريع تتكيف مع أي أداة تصميم أو منتج أو نظام تصميم">
- Same methodology agent setup → tools &amp MCP → client discovery → fast workflow adapts to any design tool product or design system
- </p>
- </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
- <div class="section-inner">
- <div class="section-tag t" data-en="GET IN TOUCH" data-ar="تواصل معي">GET IN TOUCH</div>
- <h2 class="section-title t" data-en="Contact" data-ar="التواصل">Contact</h2>
- <p class="section-sub t" data-en="Open to UX/UI graphic design and product design roles freelance projects and collaborations" data-ar="متاح لأدوار في UX/UI والتصميم الجرافيكي وتصميم المنتج والمشاريع المستقلة والتعاون">Open to UX/UI graphic design and product design roles freelance projects and collaborations</p>
- <div class="contact-grid">
- <a href="mailto:homsi434q@gmail.com" class="contact-card"><span class="contact-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>homsi434q@gmail.com</a>
- <a href="https://linkedin.com/in/anas-alhomsi-8562293b0" target="_blank" class="contact-card"><span class="contact-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span>LinkedIn Profile</a>
- <a href="tel:+963995263075" class="contact-card"><span class="contact-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><bdi dir="ltr" style="unicode-bidi:isolate;direction:ltr;display:inline-block">&#43;963 995 263 075</bdi></a>
- <a href="../" class="contact-card"><span class="contact-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>Main Profile</a>
- </div>
- </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
- <p>Built by <span>Anas Al-Homsi</span> · <span>أنس الحمصي</span> · © 2026</p>
-</footer>
-
-<script>
-// ── PROJECTS DATA ──────────────────────────────────────────────────────────────
-const PROJECTS = [
-  // GRAPHIC DESIGN
-  {cat:'gd',en:{title:'Brand Identity Design',desc:'Developed a full brand identity for a startup to establish a consistent professional image across all platforms',bullets:['Designed logo typography system & color palette reflecting the brand\'s personality','Created brand assets business cards letterheads & merchandise mockups','Built customizable social media templates for Instagram Facebook & LinkedIn','Compiled a comprehensive brand guidelines PDF and documented the full case study']},ar:{title:'تصميم هوية بصرية متكاملة',desc:'تطوير هوية بصرية كاملة لشركة ناشئة لترسيخ صورة احترافية ومتسقة عبر جميع المنصات',bullets:['تصميم الشعار ونظام الطباعة وباليت الألوان بما يعكس شخصية العلامة التجارية','إنشاء أصول العلامة بطاقات عمل ترويسات ونماذج منتجات ترويجية','بناء قوالب قابلة للتخصيص لوسائل التواصل الاجتماعي إنستغرام فيسبوك LinkedIn','إعداد دليل إرشادات علامة تجارية شامل بصيغة PDF وتوثيق دراسة الحالة كاملة']},tech:['Adobe Illustrator','Adobe Photoshop','Brand Guidelines']},
-  // UX/UI DESIGN
-  {cat:'ux',en:{title:'Mobile App Prototype FitTrack',desc:'Designed a complete mobile app case study for FitTrack a fitness-tracking app from research through interactive prototyping',bullets:['Conducted user research surveys & interviews with fitness enthusiasts beginners & casual gym-goers','Built wireframes in Figma covering the Home Activity Log Profile/Goal Tracker & Settings screens','Developed interactive prototypes in Adobe XD with smooth navigation & intuitive icons','Proposed future improvements social sharing AI-driven recommendations & gamification']},ar:{title:'نموذج أولي لتطبيق موبايل FitTrack',desc:'تصميم دراسة حالة كاملة لتطبيق FitTrack لتتبع اللياقة البدنية من البحث وحتى النماذج الأولية التفاعلية',bullets:['إجراء بحث مستخدمين استطلاعات ومقابلات مع محبي اللياقة والمبتدئين ورواد الصالات العاديين','بناء Wireframes في Figma تغطي شاشات الرئيسية وسجل النشاط والملف الشخصي/الأهداف والإعدادات','تطوير نماذج أولية تفاعلية في Adobe XD بتنقل سلس وأيقونات بديهية','اقتراح تحسينات مستقبلية مشاركة اجتماعية توصيات مبنية على الذكاء الاصطناعي وتلعيب']},tech:['Figma','Adobe XD','User Research','Usability Testing']},
-  // WEB DESIGN
-  {cat:'web',en:{title:'E-Commerce Website',desc:'Built a fully functional e-commerce website using WordPress WooCommerce / Shopify',bullets:['Implemented product categories a payment gateway & a user-friendly UI','Optimized the site for speed and SEO','Delivered a launch-ready storefront from design through build']},ar:{title:'موقع تجارة إلكترونية',desc:'بناء موقع تجارة إلكترونية كامل الوظائف باستخدام WordPress WooCommerce / Shopify',bullets:['تطبيق فئات المنتجات وبوابة دفع وواجهة مستخدم سهلة الاستخدام','تحسين الموقع من ناحية السرعة وSEO','تسليم واجهة متجر جاهزة للإطلاق من التصميم وحتى البناء']},tech:['WordPress','WooCommerce','Shopify','SEO']},
-];
-
-// ── STATE ──────────────────────────────────────────────────────────────────────
-let currentLang = 'en';
-
-// ── RENDER PROJECTS ────────────────────────────────────────────────────────────
-function renderProjects(filter){
-  const grid=document.getElementById('projects-grid');
-  grid.replaceChildren();
-  const labels={gd:{en:'Graphic Design',ar:'التصميم الجرافيكي'},ux:{en:'UX/UI Design',ar:'تصميم UX/UI'},web:{en:'Web Design',ar:'تصميم الويب'}};
-  const element=(tag,cls,text)=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;};
-  PROJECTS.forEach(project=>{
-    const data=project[currentLang];
-    const card=element('article','proj-card','');card.dataset.cat=project.cat;card.hidden=filter!=='all'&&project.cat!==filter;
-    const header=element('div','proj-header','');header.append(element('h3','proj-title',data.title),element('span','proj-cat-badge cat-'+project.cat,labels[project.cat][currentLang]));
-    const list=element('ul','proj-bullets','');data.bullets.forEach(text=>list.append(element('li','',text)));
-    const tech=element('div','proj-tech','');project.tech.forEach(text=>tech.append(element('span','tech-tag',text)));
-    card.append(header,element('p','proj-desc',data.desc),list,tech);grid.append(card);
-  });
-  updateFilterState(filter);
-}
-function updateFilterState(category){
-  document.querySelectorAll('.filter-btn').forEach(button=>{const active=button.dataset.cat===category;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
-}
-function filterProjects(category){
-  updateFilterState(category);
-  document.querySelectorAll('#projects-grid .proj-card').forEach(card=>{card.hidden=category!=='all'&&card.dataset.cat!==category;});
-}
-
-// ── LANGUAGE TOGGLE ────────────────────────────────────────────────────────────
-const LANG_FILTER = {
-  all:{en:'All',ar:'الكل'},
-  gd:{en:'Graphic Design',ar:'التصميم الجرافيكي'},
-  ux:{en:'UX/UI Design',ar:'تصميم UX/UI'},
-  web:{en:'Web Design',ar:'تصميم الويب'},
-};
-
-function toggleLang(){
-  currentLang = currentLang === 'en' ? 'ar' : 'en';
-  const html = document.documentElement;
-  html.lang = currentLang;
-  html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-  html.classList.toggle('ar', currentLang === 'ar');
-  document.getElementById('lang-btn').textContent = currentLang === 'en' ? 'عربي' : 'EN';
-  // Update translatable elements
-  document.querySelectorAll('.t').forEach(el => {
-    el.textContent = el.dataset[currentLang] || el.textContent;
-  });
-  // Update filter buttons text
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    const cat = btn.dataset.cat;
-    if(cat && LANG_FILTER[cat]) btn.textContent = LANG_FILTER[cat][currentLang];
-  });
-  // Re-render projects
-  const activeCat = document.querySelector('.filter-btn.active')?.dataset.cat || 'all';
-  renderProjects(activeCat);
-  document.getElementById('menu-btn').textContent=currentLang==='ar'?'القائمة':'Menu';
-  if(reducedMotion.matches) document.getElementById('typewriter').textContent=currentLang==='ar'?ROLES_AR[0]:ROLES_EN[0];
-}
-
-// ── TYPEWRITER ────────────────────────────────────────────────────────────────
-const ROLES_EN = ['UX/UI Designer','Graphic Designer','Product Designer','Brand Designer'];
-const ROLES_AR = ['مصمم UX/UI','مصمم جرافيك','مصمم منتج','مصمم علامة تجارية'];
-let rIdx=0, cIdx=0, del=false;
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-function typeWriter(){
-  const roles = currentLang==='ar'?ROLES_AR:ROLES_EN;
-  const el = document.getElementById('typewriter');
-  const current = roles[rIdx];
-  if(reducedMotion.matches){el.textContent=roles[0];return;}
-  if(!del){
-    el.textContent = current.slice(0,++cIdx);
-    if(cIdx===current.length){ del=true; setTimeout(typeWriter,1800); return; }
-  } else {
-    el.textContent = current.slice(0,--cIdx);
-    if(cIdx===0){ del=false; rIdx=(rIdx+1)%roles.length; }
-  }
-  setTimeout(typeWriter, del?60:100);
-}
-
-const menuButton=document.getElementById('menu-btn');
-const sectionNav=document.getElementById('section-nav');
-function closeMenu(){sectionNav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}
-menuButton.addEventListener('click',()=>{const open=sectionNav.classList.toggle('is-open');menuButton.setAttribute('aria-expanded',String(open));});
-sectionNav.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeMenu();menuButton.focus();}});
-
-// ── INIT ──────────────────────────────────────────────────────────────────────
-renderProjects('all');
-typeWriter();
-</script>
-</body>
-</html>
+<section id="contact"><div class="wrap"><div class="cta">
+<h2>Let's design something clear</h2>
+<p class="sub">Open to UX/UI and graphic design work.</p>
+<div class="btns" style="justify-content:center"><a class="btn p" href="mailto:homsi434q@gmail.com">homsi434q@gmail.com</a><a class="btn s" href="https://anas379110.github.io/">Developer portfolio</a></div>
+</div></div></section>
+<footer>© 2026 Anas Alhomsi.</footer>
+</body></html>
