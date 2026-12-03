@@ -194,6 +194,7 @@ footer span{color:#fff;font-weight:600}
       <li><a href="#skills" class="t" data-en="Skills" data-ar="المهارات">Skills</a></li>
       <li><a href="#projects" class="t" data-en="Projects" data-ar="المشاريع">Projects</a></li>
       <li><a href="#ai-workflow" class="t" data-en="AI Workflow" data-ar="سير عمل AI">AI Workflow</a></li>
+      <li><a href="#agents-automation" class="t" data-en="Agents &amp; Automation" data-ar="الوكلاء والأتمتة">Agents &amp; Automation</a></li>
       <li><a href="#contact" class="t" data-en="Contact" data-ar="التواصل">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -468,6 +469,16 @@ footer span{color:#fff;font-weight:600}
   </div>
 </section>
 
+<!-- AGENTS & AUTOMATION SYSTEMS -->
+<section id="agents-automation">
+  <div class="section-inner">
+    <div class="section-tag t" data-en="AGENTS &amp; AUTOMATION" data-ar="الوكلاء والأتمتة">AGENTS &amp; AUTOMATION</div>
+    <h2 class="section-title t" data-en="Agent Setup &amp; Automation Systems" data-ar="إعداد الوكلاء وأنظمة الأتمتة">Agent Setup &amp; Automation Systems</h2>
+    <p class="section-sub t" data-en="Agent systems I design and build for real business functions - each one ships as standalone n8n workflow files with free local tooling, memory, and retrieval. Every future automation system is added here." data-ar="أنظمة وكلاء أصممها وأبنيها لوظائف عمل حقيقية - كل نظام يأتي كملفات n8n مستقلة بأدوات محلية مجانية مع ذاكرة واسترجاع. كل نظام أتمتة مستقبلي يُضاف هنا.">Agent systems I design and build for real business functions - each one ships as standalone n8n workflow files with free local tooling, memory, and retrieval. Every future automation system is added here.</p>
+    <div class="projects-grid" id="agents-grid"></div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-inner">
@@ -622,6 +633,40 @@ function filterProjects(cat, btn){
   });
 }
 
+
+// ── AGENT SYSTEMS & AUTOMATION ────────────────────────────────────────────────
+const AGENT_SYSTEMS = [
+  {github:'https://github.com/Anas379110/onetech-marketing-agents',en:{title:'Marketing Agent System',desc:'45 agents across 8 departments running a full marketing operation: site, social, ads, and email.',bullets:['Standalone n8n workflow per agent plus one linking project workflow','Telegram interface, memory and retrieval per agent','Output checks and error alerts built in']},ar:{title:'نظام وكلاء التسويق',desc:'45 وكيلاً في 8 أقسام لتشغيل عملية تسويق كاملة: موقع، سوشيال، إعلانات، وبريد.',bullets:['ملف n8n مستقل لكل وكيل مع Workflow واحد رابط','واجهة Telegram وذاكرة واسترجاع لكل وكيل','فحص مخرجات وتنبيه أخطاء مدمج']},tech:['n8n','Telegram','Ollama','Qdrant','MCP','RAG']},
+  {github:'https://github.com/Anas379110/onetech-customer-service-agents',en:{title:'Customer Service Agent System',desc:'31 agents across 8 departments covering the full customer-service cycle.',bullets:['Standalone n8n workflow per agent plus one linking project workflow','Telegram interface, memory and retrieval per agent','Output checks and error alerts built in']},ar:{title:'نظام وكلاء خدمة العملاء',desc:'31 وكيلاً في 8 أقسام تغطي دورة خدمة العملاء كاملة.',bullets:['ملف n8n مستقل لكل وكيل مع Workflow واحد رابط','واجهة Telegram وذاكرة واسترجاع لكل وكيل','فحص مخرجات وتنبيه أخطاء مدمج']},tech:['n8n','Telegram','Ollama','Qdrant','MCP','RAG']},
+  {github:'https://github.com/Anas379110/onetech-data-analytics-agents',en:{title:'Data Analytics Agent System',desc:'30 agents across 8 departments for data collection, analysis, and reporting.',bullets:['Standalone n8n workflow per agent plus one linking project workflow','Telegram interface, memory and retrieval per agent','Output checks and error alerts built in']},ar:{title:'نظام وكلاء تحليل البيانات',desc:'30 وكيلاً في 8 أقسام لجمع البيانات وتحليلها وإصدار التقارير.',bullets:['ملف n8n مستقل لكل وكيل مع Workflow واحد رابط','واجهة Telegram وذاكرة واسترجاع لكل وكيل','فحص مخرجات وتنبيه أخطاء مدمج']},tech:['n8n','Telegram','Ollama','Qdrant','MCP','RAG']},
+  {github:'https://github.com/Anas379110/onetech-design-agents',en:{title:'Design Agent System',desc:'51 agents across 8 departments covering identity, UI/UX, web, and motion graphics.',bullets:['Standalone n8n workflow per agent plus one linking project workflow','Telegram interface, memory and retrieval per agent','Output checks and error alerts built in']},ar:{title:'نظام وكلاء التصميم',desc:'51 وكيلاً في 8 أقسام تغطي الهوية وUI/UX والويب والموشن جرافيك.',bullets:['ملف n8n مستقل لكل وكيل مع Workflow واحد رابط','واجهة Telegram وذاكرة واسترجاع لكل وكيل','فحص مخرجات وتنبيه أخطاء مدمج']},tech:['n8n','Telegram','Ollama','Qdrant','MCP','RAG']},
+  {github:'https://github.com/Anas379110/onetech-content-production-agents',en:{title:'Content Production Agent System',desc:'26 agents across 8 departments producing website and YouTube content.',bullets:['Standalone n8n workflow per agent plus one linking project workflow','Telegram interface, memory and retrieval per agent','Output checks and error alerts built in']},ar:{title:'نظام وكلاء صناعة المحتوى',desc:'26 وكيلاً في 8 أقسام لإنتاج محتوى الموقع ويوتيوب.',bullets:['ملف n8n مستقل لكل وكيل مع Workflow واحد رابط','واجهة Telegram وذاكرة واسترجاع لكل وكيل','فحص مخرجات وتنبيه أخطاء مدمج']},tech:['n8n','Telegram','Ollama','Qdrant','MCP','RAG']},
+  {github:'https://github.com/Anas379110/onetech-dev-engineering-agents',en:{title:'Dev Engineering Agent Team',desc:'18 agents forming a full engineering team from requirements to deployment.',bullets:['Covers the whole lifecycle: PM, analysis, architecture, build, test, security','Standalone n8n workflow per agent plus one linking project workflow','Memory, retrieval, and output checks per agent']},ar:{title:'الفريق الهندسي للوكلاء',desc:'18 وكيلاً يشكلون فريق هندسة كاملاً من المتطلبات حتى النشر.',bullets:['يغطي الدورة كاملة: إدارة، تحليل، معمارية، بناء، اختبار، أمان','ملف n8n مستقل لكل وكيل مع Workflow واحد رابط','ذاكرة واسترجاع وفحص مخرجات لكل وكيل']},tech:['n8n','Telegram','Ollama','Qdrant','MCP','RAG']},
+  {github:'https://github.com/Anas379110/onetech-agents-local-deployment',en:{title:'Local Deployment Pack',desc:'Runs the whole agent stack locally on free tooling, with or without Docker.',bullets:['Docker Compose stack: n8n, Ollama, Qdrant','No-Docker path with setup and health-check scripts','Knowledge loading and workflow import scripts included']},ar:{title:'حزمة التشغيل المحلي',desc:'تشغيل منظومة الوكلاء كاملة محلياً بأدوات مجانية، مع Docker أو بدونه.',bullets:['حزمة Docker Compose تضم n8n وOllama وQdrant','مسار بدون Docker مع سكربتات إعداد وفحص','سكربتات تحميل المعرفة واستيراد الـ Workflows مرفقة']},tech:['Docker','n8n','Ollama','Qdrant','Shell']}
+];
+
+function renderAgentSystems(){
+  const grid = document.getElementById('agents-grid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  AGENT_SYSTEMS.forEach(p => {
+    const d = p[currentLang];
+    const card = document.createElement('div');
+    card.className = 'proj-card';
+    card.innerHTML = `
+      <div class="proj-header">
+        <div class="proj-title">${d.title}</div>
+      </div>
+      <p class="proj-desc">${d.desc}</p>
+      <ul class="proj-bullets">${d.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+      <div class="proj-tech">${p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+      <div class="proj-links">
+        <a href="${p.github}" target="_blank" class="proj-link">⬡ GitHub</a>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
 // ── LANGUAGE TOGGLE ────────────────────────────────────────────────────────────
 const LANG_FILTER = {
   all:{en:'All (64)',ar:'الكل (64)'},
@@ -654,6 +699,7 @@ function toggleLang(){
   // Re-render projects
   const activeCat = document.querySelector('.filter-btn.active')?.dataset.cat || 'all';
   renderProjects(activeCat);
+  renderAgentSystems();
 }
 
 // ── TYPEWRITER ────────────────────────────────────────────────────────────────
@@ -676,6 +722,7 @@ function typeWriter(){
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 renderProjects('all');
+renderAgentSystems();
 typeWriter();
 </script>
 </body>
