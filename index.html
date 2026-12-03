@@ -627,6 +627,12 @@ function renderProjects(filter){
 }
 
 function filterProjects(cat, btn){
+  if(projectsActivated && btn.classList.contains('active')){
+    projectsActivated = false;
+    btn.classList.remove('active');
+    document.querySelectorAll('.proj-card').forEach(c=>c.classList.add('hidden'));
+    return;
+  }
   projectsActivated = true;
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
