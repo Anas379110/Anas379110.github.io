@@ -402,7 +402,7 @@ footer span{color:#fff;font-weight:600}
     <h2 class="section-title t" data-en="Projects" data-ar="المشاريع">Projects</h2>
     <p class="section-sub t" data-en="64 projects across 8 specializations, including 5 full production-grade systems with public source on GitHub — click GitHub to explore the code." data-ar="64 مشروعاً عبر 8 تخصصات، من ضمنها 5 مشاريع إنتاجية كاملة بمصدر مفتوح على GitHub — اضغط GitHub للاطلاع على الكود.">64 projects across 8 specializations, including 5 full production-grade systems with public source on GitHub — click GitHub to explore the code.</p>
     <div class="filter-bar" id="filter-bar">
-      <button class="filter-btn active t" data-en="All (64)" data-ar="الكل (64)" data-cat="all" onclick="filterProjects('all',this)">All (64)</button>
+      <button class="filter-btn t" data-en="All (64)" data-ar="الكل (64)" data-cat="all" onclick="filterProjects('all',this)">All (64)</button>
       <button class="filter-btn t" data-en="Software Eng." data-ar="هندسة برمجيات" data-cat="se" onclick="filterProjects('se',this)">Software Eng.</button>
       <button class="filter-btn t" data-en="Backend" data-ar="خلفية" data-cat="be" onclick="filterProjects('be',this)">Backend</button>
       <button class="filter-btn t" data-en="Full Stack" data-ar="متكامل" data-cat="fs" onclick="filterProjects('fs',this)">Full Stack</button>
@@ -584,6 +584,7 @@ const PROJECTS = [
 let currentLang = 'en';
 
 // ── RENDER PROJECTS ────────────────────────────────────────────────────────────
+let projectsActivated = false;
 function renderProjects(filter){
   const grid = document.getElementById('projects-grid');
   grid.innerHTML = '';
@@ -599,7 +600,7 @@ function renderProjects(filter){
     ec:{en:'Business Platform',ar:'منصة تجارية'}
   };
   PROJECTS.forEach(p => {
-    const show = (filter === 'all' || p.cat === filter);
+    const show = (projectsActivated && (filter === 'all' || p.cat === filter));
     const d = p[currentLang];
     const label = p.cat && catLabels[p.cat] ? catLabels[p.cat][currentLang] : null;
     const badge = label ? `<span class="proj-cat-badge ${catColors[p.cat]}">${label}</span>` : '';
@@ -626,6 +627,7 @@ function renderProjects(filter){
 }
 
 function filterProjects(cat, btn){
+  projectsActivated = true;
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.proj-card').forEach(c=>{
