@@ -44,6 +44,25 @@ ul.l{padding-left:18px;color:var(--mut)}ul.l li{margin:6px 0}
 .cta{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:56px 24px}
 footer{padding:36px 0;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
 @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}nav div a:nth-child(n+3){display:none}nav b{font-size:14px}.hero{padding-top:56px}}
+
+/* Visual case studies share the existing portfolio palette. */
+#work{scroll-margin-top:60px}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:32px}
+.feature-card,.visual-case{min-width:0}
+.visual-case,.feature-card{display:flex;flex-direction:column;align-items:stretch}
+.visual-case .kick,.feature-card .kick{align-self:flex-start}
+.shot{margin:0;min-width:0}.shot>a{display:block;border:1px solid var(--line);border-radius:10px;background:#0a0f1a;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}.shot figcaption{color:var(--mut);font-size:13px;line-height:1.45;margin:8px 0 0}
+.shot.phone>a{max-width:240px;margin:0 auto}.shot.phone figcaption{text-align:center}
+.feature-card>.shot,.rimal-views,.case-shots{margin:18px 0 8px}
+.rimal-views{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,23%);gap:10px;align-items:start}
+.case-shots{display:grid;gap:14px}.case-shots .phone{background:#0d1320;padding:12px;border-radius:12px}
+.case-shots .phone figcaption{max-width:260px;margin-inline:auto}
+.case-note{font-size:.94rem}.work-link{display:flex;min-height:44px;align-items:center;gap:.25rem;width:fit-content;max-width:100%;color:var(--ac);font-size:14px;font-weight:650;margin-top:auto;padding-top:8px;overflow-wrap:anywhere}
+.work-link:hover{text-decoration:underline}.shot a:focus-visible,.work-link:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media(max-width:720px){.featured,.case-grid{grid-template-columns:minmax(0,1fr);gap:16px}.feature-card,.visual-case{padding:18px}.featured{margin-bottom:24px}}
+@media(max-width:380px){.wrap{padding-inline:16px}.grid{grid-template-columns:minmax(0,1fr)}nav div a{margin-left:12px}.stat{padding:14px}}
 </style>
 </head>
 <body>
@@ -62,27 +81,40 @@ footer{padding:36px 0;color:var(--mut);font-size:13px;text-align:center;border-t
 </div></div></header>
 
 <section id="work"><div class="wrap">
-<h2>Selected case studies</h2><p class="sub">Interface and experience design from real products.</p>
-<div class="grid">
-<div class="card"><span class="kick">Government · WinForms</span><h3>DVLD staff workflow interface design</h3>
+<h2>Selected case studies</h2><p class="sub">Landing pages and product interfaces, with screenshots from the built projects.</p>
+<div class="featured">
+<article class="card feature-card">
+<span class="kick">Featured · Booking landing page</span><h3>Rimal Studio</h3>
+<p>The landing page puts the service promise and booking action up front. On a phone, the same essentials appear before the service list.</p>
+<div class="rimal-views"><figure class="shot "><a href="work/rimal-desktop.webp"><img src="work/rimal-desktop.webp" width="1440" height="780" alt="Rimal Studio landing page with service illustrations and the Book a visit button" loading="lazy" decoding="async"></a><figcaption>Desktop · Landing page</figcaption></figure><figure class="shot phone"><a href="work/rimal-mobile.webp"><img src="work/rimal-mobile.webp" width="430" height="720" alt="Rimal Studio phone layout with the headline and booking action" loading="lazy" decoding="async"></a><figcaption>Mobile view</figcaption></figure></div>
+<a class="work-link" href="https://booking-web-nza4.onrender.com/en">Open Rimal Studio<span aria-hidden="true"> ↗</span></a>
+</article>
+<article class="card feature-card">
+<span class="kick">Arabic RTL · Catalog landing page</span><h3>Dar Al-Sunnah</h3>
+<p>An Arabic catalog that leads with a short introduction and topic filters, with a consistent title-and-description pattern across book cards.</p>
+<figure class="shot "><a href="work/dar-catalog.webp"><img src="work/dar-catalog.webp" width="1440" height="826" alt="Arabic book catalog with category filters and two columns of book cards" loading="lazy" decoding="async"></a><figcaption>Desktop · Catalog landing page</figcaption></figure>
+<a class="work-link" href="https://dar-al-sunnah-website.vercel.app/">Open the Arabic catalog<span aria-hidden="true"> ↗</span></a>
+</article></div>
+<div class="case-grid">
+<div class="card visual-case"><span class="kick">Licensing · WinForms and web</span><h3>DVLD staff workflow interface design</h3>
 <p>Clear, task-focused interfaces for licensing-department staff, reducing the steps needed to complete each of the 7 driver-licensing service workflows.</p>
-<div class="res"><span>7 service workflows</span></div></div>
+<div class="res"><span>7 service workflows</span></div><div class="case-shots"><figure class="shot "><a href="work/dvld-web.webp"><img src="work/dvld-web.webp" width="1440" height="875" alt="DVLD web interface with a license class table and grouped application controls" loading="lazy" decoding="async"></a><figcaption>Public web companion · Not the WinForms interface</figcaption></figure></div><p class="case-note">The companion groups license classes, people and applications by task. The native staff application is a separate implementation.</p><a class="work-link" href="https://dvld-license-service.onrender.com/">Open the web companion<span aria-hidden="true"> ↗</span></a></div>
 
-<div class="card"><span class="kick">E-commerce · Mobile-first RTL</span><h3>Cosmetic Lady Arabic RTL shopping experience</h3>
+<div class="card visual-case"><span class="kick">E-commerce · Mobile-first RTL</span><h3>Cosmetic Lady Arabic RTL shopping experience</h3>
 <p>Mobile-first, Arabic RTL user experience for a cosmetics e-commerce PWA, focused on building first-time purchase trust for a cautious digital-payment audience.</p>
-<div class="chips"><i>RTL design</i><i>Trust building</i><i>PWA</i></div></div>
+<div class="chips"><i>RTL design</i><i>Trust building</i><i>PWA</i></div><div class="case-shots"><figure class="shot phone"><a href="work/cosmetic-rtl.webp"><img src="work/cosmetic-rtl.webp" width="430" height="515" alt="Arabic mobile cosmetics catalog showing navigation and the empty product state" loading="lazy" decoding="async"></a><figcaption>Mobile · Public RTL catalog, empty state</figcaption></figure></div><p class="case-note">The mobile screen keeps Arabic navigation and the cart accessible even when no items are available.</p><a class="work-link" href="https://beauty-store-r94p.onrender.com/">Open the cosmetics storefront<span aria-hidden="true"> ↗</span></a></div>
 
-<div class="card"><span class="kick">Healthcare · Dashboards</span><h3>Hospital platform multi-role dashboards</h3>
+<div class="card visual-case"><span class="kick">Healthcare · Dashboards</span><h3>Hospital platform multi-role dashboards</h3>
 <p>Role-specific dashboard experiences for 8 hospital user types, prioritizing clarity and speed for reception, clinical and billing staff working across a shared patient record.</p>
-<div class="res"><span>8 user roles</span></div></div>
+<div class="res"><span>8 user roles</span></div><div class="case-shots"><figure class="shot "><a href="work/hms-reception.webp"><img src="work/hms-reception.webp" width="1280" height="377" alt="Reception scheduling screen with navigation, appointment filters and a booking action" loading="lazy" decoding="async"></a><figcaption>Reception · Isolated workspace capture</figcaption></figure></div><p class="case-note">Reception can filter the appointment list by date range and doctor, with the booking action alongside the list.</p><a class="work-link" href="https://github.com/Anas379110/Hospital-Management-System-HMS-">View the hospital platform source<span aria-hidden="true"> ↗</span></a></div>
 
-<div class="card"><span class="kick">Design system · Bilingual</span><h3>School platform bilingual design system</h3>
+<div class="card visual-case"><span class="kick">Design system · Bilingual</span><h3>School platform bilingual design system</h3>
 <p>Bilingual Arabic/English RTL/LTR interface system and white-label branding framework for a multi-tenant school platform serving admins, teachers, parents and students.</p>
-<div class="chips"><i>Design system</i><i>White-label</i><i>RTL/LTR</i></div></div>
+<div class="chips"><i>Design system</i><i>White-label</i><i>RTL/LTR</i></div><div class="case-shots"><figure class="shot "><a href="work/school-sign-in.webp"><img src="work/school-sign-in.webp" width="1440" height="960" alt="School platform English sign-in with a blue introduction panel" loading="lazy" decoding="async"></a><figcaption>English · Public sign-in</figcaption></figure><figure class="shot "><a href="work/school-dashboard.webp"><img src="work/school-dashboard.webp" width="1440" height="605" alt="Arabic school administration dashboard with right-side navigation" loading="lazy" decoding="async"></a><figcaption>Arabic · Local admin workspace capture</figcaption></figure></div><p class="case-note">The English sign-in and Arabic admin workspace show the same visual system with layouts adapted to each reading direction.</p><a class="work-link" href="https://school-management-white-label.vercel.app/en/login">Open the school sign-in<span aria-hidden="true"> ↗</span></a></div>
 
-<div class="card"><span class="kick">Marketplace · Buyer &amp; vendor</span><h3>Clothing marketplace experience design</h3>
+<div class="card visual-case"><span class="kick">Marketplace · Buyer &amp; vendor</span><h3>Clothing marketplace experience design</h3>
 <p>Buyer browsing/checkout and vendor dashboard experiences for a multi-vendor marketplace PWA, including trust-building UI for the escrow payment flow.</p>
-<div class="chips"><i>Checkout UX</i><i>Vendor dashboard</i><i>Escrow UI</i></div></div>
+<div class="chips"><i>Checkout UX</i><i>Vendor dashboard</i><i>Escrow UI</i></div><div class="case-shots"><figure class="shot "><a href="work/clothing-marketplace.webp"><img src="work/clothing-marketplace.webp" width="1222" height="1100" alt="Arabic clothing marketplace with the homepage hero, categories and product cards" loading="lazy" decoding="async"></a><figcaption>Arabic · Archived buyer storefront capture</figcaption></figure></div><p class="case-note">The public storefront presents categories and products in an Arabic browsing flow, below a single lead action.</p><a class="work-link" href="https://github.com/Anas379110/Brand-Syrian-Clothing-Marketplace-Platform">View the marketplace source<span aria-hidden="true"> ↗</span></a></div>
 
 <div class="card"><span class="kick">Branding</span><h3>Startup brand identity</h3>
 <p>Complete brand identity for a startup: logo, typography, color palette and business cards, documented in a brand guidelines book.</p>
