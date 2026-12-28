@@ -606,7 +606,7 @@ function renderProjects(filter){
     const badge = label ? `<span class="proj-cat-badge ${catColors[p.cat]}">${label}</span>` : '';
     const githubHref = p.github || '#';
     const githubTarget = p.github ? ' target="_blank"' : '';
-    const liveLink = p.hideLive ? '' : `<a href="${p.live || '#'}"${p.live ? ' target="_blank" rel="noopener noreferrer"' : ''} class="proj-link">↗ Live</a>`;
+    const liveLink = (p.hideLive || !p.live) ? '' : `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="proj-link">↗ Live</a>`;
     const dlLink = p.apk ? `<a href="${p.apk}" target="_blank" rel="noopener noreferrer" class="proj-link">⬇ ${currentLang==='ar'?'تحميل APK':'Download APK'}</a>` : '';
     const liLink = p.linkedin ? `<a href="${p.linkedin}" target="_blank" rel="noopener noreferrer" class="proj-link">💼 LinkedIn</a>` : '';
     const card = document.createElement('div');
