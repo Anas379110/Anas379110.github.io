@@ -604,8 +604,6 @@ function renderProjects(filter){
     const d = p[currentLang];
     const label = p.cat && catLabels[p.cat] ? catLabels[p.cat][currentLang] : null;
     const badge = label ? `<span class="proj-cat-badge ${catColors[p.cat]}">${label}</span>` : '';
-    const githubHref = p.github || '#';
-    const githubTarget = p.github ? ' target="_blank"' : '';
     const liveLink = (p.hideLive || !p.live) ? '' : `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="proj-link">↗ Live</a>`;
     const dlLink = p.apk ? `<a href="${p.apk}" target="_blank" rel="noopener noreferrer" class="proj-link">⬇ ${currentLang==='ar'?'تحميل APK':'Download APK'}</a>` : '';
     const liLink = p.linkedin ? `<a href="${p.linkedin}" target="_blank" rel="noopener noreferrer" class="proj-link">💼 LinkedIn</a>` : '';
@@ -621,7 +619,6 @@ function renderProjects(filter){
       <ul class="proj-bullets">${d.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
       <div class="proj-tech">${p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
       <div class="proj-links">
-        <a href="${githubHref}"${githubTarget} class="proj-link">⬡ GitHub</a>
         ${liveLink}
         ${dlLink}
         ${liLink}
