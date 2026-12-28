@@ -669,9 +669,7 @@ function renderAgentSystems(){
       <p class="proj-desc">${d.desc}</p>
       <ul class="proj-bullets">${d.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
       <div class="proj-tech">${p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
-      <div class="proj-links">
-        <a href="${p.github}" target="_blank" class="proj-link">⬡ GitHub</a>
-      </div>`;
+    `;
     grid.appendChild(card);
   });
 }
